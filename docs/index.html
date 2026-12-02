@@ -150,18 +150,6 @@
     color: var(--muted);
   }
 
-  /* "Rates effective as of ..." line under the list, on the gold border. */
-  .footer {
-    flex: 0 0 auto;
-    margin: 0;
-    padding: 1rem 2.5rem 0.5rem;
-    font-size: 1.45rem;
-    line-height: 1.25;
-    font-weight: 500;
-    text-align: center;
-    color: var(--coffee);
-  }
-
   .message {
     padding: 4rem 2.5rem;
     font-size: 1.9rem;
@@ -197,7 +185,6 @@
       <div class="cols" aria-hidden="true"><span>Type</span><span id="rate-label">APY</span></div>
       <div class="list" id="list" role="list"></div>
     </div>
-    <p class="footer" id="footer" hidden></p>
   </section>
 </div>
 <div class="sample" id="sample" hidden>Sample data</div>
@@ -216,15 +203,6 @@
   var DEFAULT_CATEGORY = "savings"; // shown if the address has no #category
   var REFRESH_MINUTES = 30;         // re-check for new rates while the page is open
   var IDLE_SECONDS = 45;            // scroll back to the top after this long untouched
-
-  // Under the list: the "Rates effective as of ..." date from the Affidian
-  // rates page, so it always matches the website.
-  //   ?footer=0      hides the line
-  //   ?checked=1     adds when the rates were last checked, e.g. "Updated Dec 2, 12:04 PM MST"
-  var PARAMS = new URLSearchParams(location.search);
-  var SHOW_FOOTER = PARAMS.get("footer") !== "0";
-  var SHOW_CHECKED = PARAMS.get("checked") === "1";
-  var TIME_ZONE = "America/Denver"; // for the "Updated" time
 
   var feed = null;
   var app = document.getElementById("app");
@@ -289,31 +267,9 @@
     list.appendChild(el("p", "message", text));
   }
 
-  function checkedText(iso) {
-    var d = new Date(iso);
-    if (isNaN(d)) return "";
-    try {
-      return "Updated " + d.toLocaleString("en-US", {
-        timeZone: TIME_ZONE, month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
-        timeZoneName: "short"
-      }).replace(",", "").replace(/ (\d+:\d+)/, ", $1");
-    } catch (e) { return ""; }
-  }
-
-  function renderFooter() {
-    var footer = document.getElementById("footer");
-    var parts = [];
-    if (feed && feed.effective_text && !feed.sample) parts.push(feed.effective_text);
-    if (feed && SHOW_CHECKED && feed.checked_at && !feed.sample) parts.push(checkedText(feed.checked_at));
-    parts = parts.filter(Boolean);
-    footer.textContent = parts.join("  \u00B7  ");
-    footer.hidden = !SHOW_FOOTER || !parts.length;
-  }
-
   function render() {
     app.hidden = false;
     list.textContent = "";
-    renderFooter();
     document.getElementById("sample").hidden = !(feed && feed.sample);
 
     var key = currentKey();
