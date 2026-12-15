@@ -7,9 +7,9 @@
   "categories": {
     "savings": {
       "title": "Savings Accounts",
+      "note": "APY = Annual Percentage Yield. Minimum balance $100 to pay dividends. Fees may reduce earnings.",
       "rate_label": "APY",
       "rate_header": "APY",
-      "note": "Minimum balance $100 to pay dividends.",
       "required": true,
       "sources": [
         {
@@ -22,6 +22,7 @@
 
     "checking": {
       "title": "Checking Accounts",
+      "note": "APY = Annual Percentage Yield. High-Yield Checking rates require meeting monthly qualifications; the base rate is paid in months they aren't met. Fees may reduce earnings.",
       "rate_label": "APY",
       "rate_header": "APY",
       "required": true,
@@ -34,6 +35,7 @@
 
     "money-market": {
       "title": "Money Markets",
+      "note": "APY = Annual Percentage Yield. Fees may reduce earnings.",
       "rate_label": "APY",
       "rate_header": "APY",
       "required": true,
@@ -44,6 +46,7 @@
 
     "certificates": {
       "title": "Certificates / CDs",
+      "note": "APY = Annual Percentage Yield. Share Certificates may have a penalty for early withdrawal. Fees may reduce earnings.",
       "rate_label": "APY",
       "rate_header": "APY",
       "required": true,
@@ -55,6 +58,7 @@
     "credit-cards": {
       "rate_note": "as low as",
       "title": "Credit Cards",
+      "note": "APR = Annual Percentage Rate. Rates are subject to change without notice. Rates are based on individual credit history. All applications are subject to credit qualification.",
       "rate_label": "APR",
       "rate_header": "APR",
       "required": true,
@@ -66,6 +70,7 @@
     "personal-loans": {
       "rate_note": "as low as",
       "title": "Personal Loans",
+      "note": "APR = Annual Percentage Rate. Rates are subject to change without notice. Rates are based on individual credit history. All applications are subject to credit qualification.",
       "rate_label": "APR",
       "rate_header": "APR",
       "detail_columns": "term",
@@ -81,6 +86,7 @@
     "home-loans": {
       "rate_note": "as low as",
       "title": "Home Loans",
+      "note": "APR = Annual Percentage Rate. Rates are subject to change without notice. Rates are based on individual credit history. All applications are subject to credit qualification.",
       "rate_label": "APR",
       "rate_header": "APR",
       "detail_columns": "term",
@@ -96,6 +102,7 @@
     "vehicle-loans": {
       "rate_note": "as low as",
       "title": "Vehicle Loans",
+      "note": "APR = Annual Percentage Rate. Rates are subject to change without notice. Rates are based on individual credit history. All applications are subject to credit qualification.",
       "rate_label": "APR",
       "rate_header": "APR",
       "detail_columns": "term",
