@@ -1,9 +1,6 @@
 name: Update rates
 
 on:
-  schedule:
-    # Every day at 10:00 UTC (5 AM Eastern in winter, 6 AM in summer).
-    - cron: "0 10 * * *"
   # Adds a "Run workflow" button on the Actions tab for same-day updates.
   workflow_dispatch:
 
